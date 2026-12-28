@@ -1,0 +1,10 @@
+# Runs on your own server. Holds the app, database, recordings and files.
+# Reachable only through the private tunnel address (10.8.0.2), never from the internet.
+services:
+  crm:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    env_file: ../.env
+    environment: { TRUST_PROXY: uniquelocal }
+    ports: ["10.8.0.2:4000:4000"]
+    volumes: ["/srv/crm-data:/data"]

@@ -1,0 +1,2 @@
+self.addEventListener('push', e => { const d = e.data.json(); e.waitUntil(self.registration.showNotification(d.title, { body: d.body, icon: '/icon.svg', data: d.link })); });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window' }).then(w => { const link = e.notification.data || '/'; return w[0] ? w[0].focus().then(c => c.navigate(link)) : clients.openWindow(link); })); });
